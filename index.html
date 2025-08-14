@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<style>
+    body { font-family: Arial; background: #f0f0f0; text-align: center; }
+    .calc { max-width: 250px; margin: 50px auto; background: white; padding: 15px; border-radius: 10px; }
+    #result { height: 50px; background: #eee; margin-bottom: 10px; font-size: 24px; text-align: right; padding: 5px; }
+    button { width: 50px; height: 50px; margin: 5px; font-size: 18px; }
+</style>
+</head>
+<body>
+
+<div class="calc">
+    <div id="result">0</div>
+    <div>
+        <button onclick="appendNum('7')">7</button>
+        <button onclick="appendNum('8')">8</button>
+        <button onclick="appendNum('9')">9</button>
+        <button onclick="setOp('/')">/</button>
+    </div>
+    <div>
+        <button onclick="appendNum('4')">4</button>
+        <button onclick="appendNum('5')">5</button>
+        <button onclick="appendNum('6')">6</button>
+        <button onclick="setOp('*')">*</button>
+    </div>
+    <div>
+        <button onclick="appendNum('1')">1</button>
+        <button onclick="appendNum('2')">2</button>
+        <button onclick="appendNum('3')">3</button>
+        <button onclick="setOp('-')">-</button>
+    </div>
+    <div>
+        <button onclick="appendNum('0')">0</button>
+        <button onclick="appendNum('.')">.</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="setOp('+')">+</button>
+    </div>
+    <div>
+        <button onclick="clearCalc()" style="width: 100%;">AC</button>
+    </div>
+</div>
+
+<script>
+let current = "";
+let operator = "";
+let firstNum = null;
+
+function appendNum(num) {
+    current += num;
+    document.getElementById("result").innerText = current;
+}
+
+function setOp(op) {
+    firstNum = parseFloat(current);
+    operator = op;
+    current = "";
+}
+
+function calculate() {
+    let secondNum = parseFloat(current);
+    let result = 0;
+    if (operator === "+") result = firstNum + secondNum;
+    if (operator === "-") result = firstNum - secondNum;
+    if (operator === "*") result = firstNum * secondNum;
+    if (operator === "/") result = firstNum / secondNum;
+    document.getElementById("result").innerText = result;
+    current = result.toString();
+}
+
+function clearCalc() {
+    current = "";
+    firstNum = null;
+    operator = "";
+    document.getElementById("result").innerText = "0";
+}
+</script>
+
+</body>
+</html>
